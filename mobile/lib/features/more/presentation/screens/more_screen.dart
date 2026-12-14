@@ -140,6 +140,24 @@ class MoreScreen extends ConsumerWidget {
                     trailing: const Icon(Icons.chevron_right_rounded),
                     onTap: () => context.push(AppRoutes.books),
                   ),
+                // Records someone entered for a collector, and moving
+                // records to the collector who made them.
+                if ((user?.seesAllRecords ?? false) ||
+                    (user?.canMoveRecords ?? false))
+                  ListTile(
+                    leading: const Icon(
+                      Icons.history_rounded,
+                      color: AppColors.primary,
+                    ),
+                    title: const Text('Entered late'),
+                    subtitle: Text(
+                      (user?.canMoveRecords ?? false)
+                          ? 'Missed days typed in later, and moving records'
+                          : 'Missed days typed in later, by collector',
+                    ),
+                    trailing: const Icon(Icons.chevron_right_rounded),
+                    onTap: () => context.push('/corrections/late'),
+                  ),
                 ListTile(
                   leading: const Icon(
                     Icons.download_rounded,

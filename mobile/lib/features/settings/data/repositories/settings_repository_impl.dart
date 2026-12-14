@@ -43,6 +43,10 @@ class SettingsRepositoryImpl implements SettingsRepository {
       _remoteDataSource.updateInactiveAfterDays(days);
 
   @override
+  Future<SaccoSettingsModel> updateRecordingSms(String phones, int hour) =>
+      _remoteDataSource.updateRecordingSms(phones, hour);
+
+  @override
   Future<SaccoSettingsModel> updateAdvanceRules({
     required double limit,
     required int fromDay,

@@ -12,9 +12,10 @@ import (
 
 // Records made on the wrong account. A collector whose phone fails may work
 // on a colleague's phone that is still signed in, so their intakes, sales,
-// spoilage and customer payments are saved as the colleague's. DairyGo
-// support (the platform console) moves those records to the collector who
-// really made them, with a reason. Only who made them changes: litres,
+// spoilage and customer payments are saved as the colleague's. A Sacco
+// administrator (milk.records.move, records up to LateDaysBack days back)
+// or DairyGo support (the platform console, any day) moves those records to
+// the collector who really made them, with a reason. Only who made them changes: litres,
 // prices, the day and the farmer's pay stay as they are, so a paid month may
 // be corrected too. Each collector's daily balance is worked out from the
 // records, so it follows at once. Transfers are not moved: one belongs to
@@ -34,15 +35,16 @@ const (
 // maxReassign bounds one move; a collector's day is far smaller.
 const maxReassign = 500
 
-// movable is where each kind is stored and which column names its maker.
+// movable is where each kind is stored, which column names its maker and
+// which its day.
 var movable = map[string]struct {
-	table, column, entity string
-	softDeleted           bool
+	table, column, day, entity string
+	softDeleted                bool
 }{
-	RecordIntake:   {"milk_collections", "collector_id", auditEntityCollection, true},
-	RecordSale:     {"milk_sales", "collector_id", auditEntitySale, true},
-	RecordSpoilage: {"milk_spoilage", "collector_id", auditEntitySpoilage, true},
-	RecordPayment:  {"customer_payments", "recorded_by_id", auditEntityPayment, false},
+	RecordIntake:   {"milk_collections", "collector_id", "collection_date", auditEntityCollection, true},
+	RecordSale:     {"milk_sales", "collector_id", "sale_date", auditEntitySale, true},
+	RecordSpoilage: {"milk_spoilage", "collector_id", "spoilage_date", auditEntitySpoilage, true},
+	RecordPayment:  {"customer_payments", "recorded_by_id", "payment_date", auditEntityPayment, false},
 }
 
 // DayRecord is one record a collector made on a day, as the console lists
@@ -124,11 +126,21 @@ func (s *Service) CollectorDay(ctx context.Context, collectorID uint, day time.T
 }
 
 // Reassign moves records saved on one collector's account to the collector
-// who made them. Platform operators only. Every record must still be on the
-// from account, or nothing moves.
+// who made them: DairyGo support any day, a Sacco administrator holding
+// milk.records.move records up to LateDaysBack days back. Every record must
+// still be on the from account (and in reach), or nothing moves.
 func (s *Service) Reassign(ctx context.Context, req *ReassignRequest) (*ReassignResult, error) {
+	var since *string
 	if !middleware.IsSuperUser(ctx) {
-		return nil, fmt.Errorf("%w: only DairyGo support can move records to another collector", ErrForbidden)
+		may, err := s.authz.UserHasPermission(ctx, middleware.GetUserID(ctx), PermMilkRecordsMove)
+		if err != nil {
+			return nil, err
+		}
+		if !may {
+			return nil, fmt.Errorf("%w: you may not move records to another collector", ErrForbidden)
+		}
+		first := earliestDay(time.Now().Format(dateLayout))
+		since = &first
 	}
 	saccoID, ok := middleware.GetSaccoID(ctx)
 	if !ok || saccoID == "" {
@@ -163,7 +175,7 @@ func (s *Service) Reassign(ctx context.Context, req *ReassignRequest) (*Reassign
 		result.ByKind[kind] = len(ids)
 		result.Moved += len(ids)
 	}
-	if err := s.repo.Reassign(ctx, saccoID, req.FromCollectorID, req.ToCollectorID, byKind, entries); err != nil {
+	if err := s.repo.Reassign(ctx, saccoID, req.FromCollectorID, req.ToCollectorID, since, byKind, entries); err != nil {
 		return nil, err
 	}
 	return result, nil

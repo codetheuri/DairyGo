@@ -22,6 +22,7 @@ _$MilkTransferModelImpl _$$MilkTransferModelImplFromJson(
   voidReason: json['void_reason'] as String?,
   createdAt: json['created_at'] as String?,
   lateReason: json['late_reason'] as String?,
+  enteredByName: json['entered_by_name'] as String?,
 );
 
 Map<String, dynamic> _$$MilkTransferModelImplToJson(
@@ -40,6 +41,7 @@ Map<String, dynamic> _$$MilkTransferModelImplToJson(
   'void_reason': instance.voidReason,
   'created_at': instance.createdAt,
   'late_reason': instance.lateReason,
+  'entered_by_name': instance.enteredByName,
 };
 
 _$TransferRecipientModelImpl _$$TransferRecipientModelImplFromJson(

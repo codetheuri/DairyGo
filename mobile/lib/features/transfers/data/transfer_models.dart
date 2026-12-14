@@ -24,6 +24,8 @@ class MilkTransferModel with _$MilkTransferModel {
     @JsonKey(name: 'created_at') String? createdAt,
     // Set when DairyGo support entered the record after its day.
     @JsonKey(name: 'late_reason') String? lateReason,
+    // Who entered it late: a Sacco administrator, or "DairyGo support".
+    @JsonKey(name: 'entered_by_name') String? enteredByName,
   }) = _MilkTransferModel;
 
   bool get isCancelled => voidedAt != null;

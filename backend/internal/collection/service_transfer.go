@@ -104,7 +104,7 @@ func (s *Service) RecordTransfer(ctx context.Context, req *RecordTransferRequest
 	if err != nil {
 		return nil, err
 	}
-	late, err := lateEntry(ctx, day, req.LateReason, "a transfer")
+	late, err := s.lateEntry(ctx, day, a.userID, req.LateReason, "a transfer")
 	if err != nil {
 		return nil, err
 	}

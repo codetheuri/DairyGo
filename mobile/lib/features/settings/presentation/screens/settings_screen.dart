@@ -536,6 +536,8 @@ class SettingsScreen extends ConsumerWidget {
                   const _InactivityCard(),
                   const SizedBox(height: 12),
                   const _AdvanceRulesCard(),
+                  const SizedBox(height: 12),
+                  const _RecordingSmsCard(),
                   const SizedBox(height: 24),
                 ],
 
@@ -1178,4 +1180,123 @@ String _ordinal(int n) {
           _ => 'th',
         };
   return '$n$suffix';
+}
+
+/// The daily "who has recorded" SMS: the numbers that get it (the chairman,
+/// the manager) and the hour it goes. Each message costs, so at most five.
+class _RecordingSmsCard extends ConsumerWidget {
+  const _RecordingSmsCard();
+
+  static String _hour(int h) {
+    final am = h < 12;
+    final twelve = h % 12 == 0 ? 12 : h % 12;
+    return '$twelve:00 ${am ? 'am' : 'pm'}';
+  }
+
+  Future<void> _edit(
+    BuildContext context,
+    WidgetRef ref,
+    SaccoSettingsModel current,
+  ) async {
+    final phones = TextEditingController(text: current.recordingSmsPhones ?? '');
+    var hour = current.recordingSmsHour.clamp(5, 21);
+    final saved = await showDialog<bool>(
+      context: context,
+      builder: (ctx) => StatefulBuilder(
+        builder: (ctx, setState) => AlertDialog(
+          title: const Text('Daily recording SMS'),
+          content: SingleChildScrollView(
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                const Text(
+                  'Once a day these numbers get a short SMS saying which collectors '
+                  'have recorded milk in DairyGo and which have not. Leave it empty '
+                  'to stop it.',
+                  style: TextStyle(fontSize: 12, color: AppColors.textSecondary),
+                ),
+                const SizedBox(height: 12),
+                TextField(
+                  controller: phones,
+                  keyboardType: TextInputType.phone,
+                  maxLines: 2,
+                  decoration: const InputDecoration(
+                    labelText: 'Phone numbers (up to 5)',
+                    hintText: '0712345678, 0722334455',
+                  ),
+                ),
+                const SizedBox(height: 12),
+                DropdownButtonFormField<int>(
+                  initialValue: hour,
+                  isExpanded: true,
+                  decoration: const InputDecoration(labelText: 'Send at'),
+                  items: [
+                    for (var h = 5; h <= 21; h++)
+                      DropdownMenuItem(value: h, child: Text(_hour(h))),
+                  ],
+                  onChanged: (v) => setState(() => hour = v ?? hour),
+                ),
+              ],
+            ),
+          ),
+          actions: [
+            TextButton(
+              onPressed: () => Navigator.of(ctx).pop(false),
+              child: const Text('Cancel'),
+            ),
+            TextButton(
+              onPressed: () => Navigator.of(ctx).pop(true),
+              child: const Text('Save'),
+            ),
+          ],
+        ),
+      ),
+    );
+    final text = phones.text.trim();
+    phones.dispose();
+    if (saved != true) return;
+    try {
+      await ref.read(settingsRepositoryProvider).updateRecordingSms(text, hour);
+      ref.invalidate(saccoSettingsProvider);
+    } catch (e) {
+      if (context.mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(content: Text(e.toString().replaceAll('Exception: ', ''))),
+        );
+      }
+    }
+  }
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final settings = ref.watch(saccoSettingsProvider);
+    final s = settings.valueOrNull;
+    final phones = (s?.recordingSmsPhones ?? '').trim();
+    return Material(
+      color: Colors.white,
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(14),
+        side: const BorderSide(color: AppColors.cardBorder),
+      ),
+      clipBehavior: Clip.antiAlias,
+      child: ListTile(
+        leading: const Icon(Icons.sms_outlined, color: AppColors.primary),
+        title: const Text(
+          'Daily recording SMS',
+          style: TextStyle(fontWeight: FontWeight.w600),
+        ),
+        subtitle: Text(
+          settings.isLoading
+              ? 'Loading…'
+              : phones.isEmpty
+              ? 'Off. Text the chairman or manager each day who has recorded.'
+              : 'At ${_hour(s!.recordingSmsHour)} to $phones',
+          style: const TextStyle(fontSize: 12),
+        ),
+        trailing: const Icon(Icons.edit_outlined, size: 18),
+        onTap: s == null ? null : () => _edit(context, ref, s),
+      ),
+    );
+  }
 }

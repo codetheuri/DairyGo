@@ -46,6 +46,8 @@ _$SaccoSettingsModelImpl _$$SaccoSettingsModelImplFromJson(
   advanceMaxPerPeriod: (json['advance_max_per_period'] as num?)?.toDouble(),
   advanceFromDay: (json['advance_from_day'] as num?)?.toInt(),
   advanceMilkPercent: (json['advance_milk_percent'] as num?)?.toInt(),
+  recordingSmsPhones: json['recording_sms_phones'] as String?,
+  recordingSmsHour: (json['recording_sms_hour'] as num?)?.toInt() ?? 11,
 );
 
 Map<String, dynamic> _$$SaccoSettingsModelImplToJson(
@@ -61,6 +63,8 @@ Map<String, dynamic> _$$SaccoSettingsModelImplToJson(
   'advance_max_per_period': instance.advanceMaxPerPeriod,
   'advance_from_day': instance.advanceFromDay,
   'advance_milk_percent': instance.advanceMilkPercent,
+  'recording_sms_phones': instance.recordingSmsPhones,
+  'recording_sms_hour': instance.recordingSmsHour,
 };
 
 _$SetPriceRequestModelImpl _$$SetPriceRequestModelImplFromJson(

@@ -45,7 +45,7 @@ func (r *Repository) CollectorDay(ctx context.Context, saccoID string, who uint,
 // Reassign moves the records to the collector to, with their history, in one
 // transaction. A record no longer on from's account (moved, removed, or in
 // another Sacco) stops the whole move.
-func (r *Repository) Reassign(ctx context.Context, saccoID string, from, to uint,
+func (r *Repository) Reassign(ctx context.Context, saccoID string, from, to uint, since *string,
 	byKind map[string][]string, entries []audit.Entry) error {
 	return r.db.WithContext(ctx).Transaction(func(tx *gorm.DB) error {
 		for kind, ids := range byKind {
@@ -55,11 +55,18 @@ func (r *Repository) Reassign(ctx context.Context, saccoID string, from, to uint
 			if m.softDeleted {
 				q = q.Where("deleted_at IS NULL")
 			}
+			if since != nil {
+				q = q.Where(m.day+" >= ?", *since)
+			}
 			res := q.Updates(map[string]any{m.column: to, "updated_at": time.Now()})
 			if res.Error != nil {
 				return res.Error
 			}
 			if missing := len(ids) - int(res.RowsAffected); missing > 0 {
+				if since != nil {
+					return fmt.Errorf("%w: %d of the chosen records are no longer on that account or are more than %d days old; "+
+						"reload the list and try again (nothing was moved)", ErrNotFound, missing, LateDaysBack)
+				}
 				return fmt.Errorf("%w: %d of the chosen records are no longer on that account; "+
 					"reload the list and try again (nothing was moved)", ErrNotFound, missing)
 			}

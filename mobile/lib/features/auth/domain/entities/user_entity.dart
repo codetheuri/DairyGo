@@ -103,6 +103,11 @@ class UserEntity with _$UserEntity {
   bool get canManageSales =>
       can('milk.sales.manage', whenUnknown: isSaccoAdmin);
   bool get canTransfer => can('milk.transfers.create', whenUnknown: _records);
+  // Correcting earlier days: a missed record up to 31 days back for any
+  // collector, and moving records to the collector who made them.
+  bool get canEnterEarlierDays =>
+      can('milk.records.late', whenUnknown: false);
+  bool get canMoveRecords => can('milk.records.move', whenUnknown: false);
   bool get canManageTransfers =>
       can('milk.transfers.manage', whenUnknown: isSaccoAdmin);
 

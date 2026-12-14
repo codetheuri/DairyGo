@@ -281,7 +281,7 @@ class TransferDetailSheet extends ConsumerWidget {
                 style: TextStyle(fontSize: 12, color: AppColors.textSecondary),
               ),
             ],
-            LateEntryNote(reason: t.lateReason),
+            LateEntryNote(reason: t.lateReason, by: t.enteredByName),
             const SizedBox(height: 16),
             const Text(
               'History',

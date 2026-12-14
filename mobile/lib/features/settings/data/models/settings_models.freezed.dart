@@ -361,7 +361,11 @@ mixin _$SaccoSettingsModel {
   @JsonKey(name: 'advance_from_day')
   int? get advanceFromDay => throw _privateConstructorUsedError; // Advances may not pass this % of milk delivered, less what is owed; null = no check.
   @JsonKey(name: 'advance_milk_percent')
-  int? get advanceMilkPercent => throw _privateConstructorUsedError;
+  int? get advanceMilkPercent => throw _privateConstructorUsedError; // Numbers that get the daily "who has recorded" SMS; null = none.
+  @JsonKey(name: 'recording_sms_phones')
+  String? get recordingSmsPhones => throw _privateConstructorUsedError; // The hour (0-23) it goes.
+  @JsonKey(name: 'recording_sms_hour')
+  int get recordingSmsHour => throw _privateConstructorUsedError;
 
   /// Serializes this SaccoSettingsModel to a JSON map.
   Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
@@ -392,6 +396,8 @@ abstract class $SaccoSettingsModelCopyWith<$Res> {
     @JsonKey(name: 'advance_max_per_period') double? advanceMaxPerPeriod,
     @JsonKey(name: 'advance_from_day') int? advanceFromDay,
     @JsonKey(name: 'advance_milk_percent') int? advanceMilkPercent,
+    @JsonKey(name: 'recording_sms_phones') String? recordingSmsPhones,
+    @JsonKey(name: 'recording_sms_hour') int recordingSmsHour,
   });
 }
 
@@ -420,6 +426,8 @@ class _$SaccoSettingsModelCopyWithImpl<$Res, $Val extends SaccoSettingsModel>
     Object? advanceMaxPerPeriod = freezed,
     Object? advanceFromDay = freezed,
     Object? advanceMilkPercent = freezed,
+    Object? recordingSmsPhones = freezed,
+    Object? recordingSmsHour = null,
   }) {
     return _then(
       _value.copyWith(
@@ -463,6 +471,14 @@ class _$SaccoSettingsModelCopyWithImpl<$Res, $Val extends SaccoSettingsModel>
                 ? _value.advanceMilkPercent
                 : advanceMilkPercent // ignore: cast_nullable_to_non_nullable
                       as int?,
+            recordingSmsPhones: freezed == recordingSmsPhones
+                ? _value.recordingSmsPhones
+                : recordingSmsPhones // ignore: cast_nullable_to_non_nullable
+                      as String?,
+            recordingSmsHour: null == recordingSmsHour
+                ? _value.recordingSmsHour
+                : recordingSmsHour // ignore: cast_nullable_to_non_nullable
+                      as int,
           )
           as $Val,
     );
@@ -490,6 +506,8 @@ abstract class _$$SaccoSettingsModelImplCopyWith<$Res>
     @JsonKey(name: 'advance_max_per_period') double? advanceMaxPerPeriod,
     @JsonKey(name: 'advance_from_day') int? advanceFromDay,
     @JsonKey(name: 'advance_milk_percent') int? advanceMilkPercent,
+    @JsonKey(name: 'recording_sms_phones') String? recordingSmsPhones,
+    @JsonKey(name: 'recording_sms_hour') int recordingSmsHour,
   });
 }
 
@@ -517,6 +535,8 @@ class __$$SaccoSettingsModelImplCopyWithImpl<$Res>
     Object? advanceMaxPerPeriod = freezed,
     Object? advanceFromDay = freezed,
     Object? advanceMilkPercent = freezed,
+    Object? recordingSmsPhones = freezed,
+    Object? recordingSmsHour = null,
   }) {
     return _then(
       _$SaccoSettingsModelImpl(
@@ -560,6 +580,14 @@ class __$$SaccoSettingsModelImplCopyWithImpl<$Res>
             ? _value.advanceMilkPercent
             : advanceMilkPercent // ignore: cast_nullable_to_non_nullable
                   as int?,
+        recordingSmsPhones: freezed == recordingSmsPhones
+            ? _value.recordingSmsPhones
+            : recordingSmsPhones // ignore: cast_nullable_to_non_nullable
+                  as String?,
+        recordingSmsHour: null == recordingSmsHour
+            ? _value.recordingSmsHour
+            : recordingSmsHour // ignore: cast_nullable_to_non_nullable
+                  as int,
       ),
     );
   }
@@ -580,6 +608,8 @@ class _$SaccoSettingsModelImpl implements _SaccoSettingsModel {
     @JsonKey(name: 'advance_max_per_period') this.advanceMaxPerPeriod,
     @JsonKey(name: 'advance_from_day') this.advanceFromDay,
     @JsonKey(name: 'advance_milk_percent') this.advanceMilkPercent,
+    @JsonKey(name: 'recording_sms_phones') this.recordingSmsPhones,
+    @JsonKey(name: 'recording_sms_hour') this.recordingSmsHour = 11,
   });
 
   factory _$SaccoSettingsModelImpl.fromJson(Map<String, dynamic> json) =>
@@ -620,10 +650,18 @@ class _$SaccoSettingsModelImpl implements _SaccoSettingsModel {
   @override
   @JsonKey(name: 'advance_milk_percent')
   final int? advanceMilkPercent;
+  // Numbers that get the daily "who has recorded" SMS; null = none.
+  @override
+  @JsonKey(name: 'recording_sms_phones')
+  final String? recordingSmsPhones;
+  // The hour (0-23) it goes.
+  @override
+  @JsonKey(name: 'recording_sms_hour')
+  final int recordingSmsHour;
 
   @override
   String toString() {
-    return 'SaccoSettingsModel(saccoId: $saccoId, currency: $currency, milkUnit: $milkUnit, morningCutoffTime: $morningCutoffTime, eveningCutoffTime: $eveningCutoffTime, reconciliationToleranceLitres: $reconciliationToleranceLitres, inactiveAfterDays: $inactiveAfterDays, advanceMaxPerPeriod: $advanceMaxPerPeriod, advanceFromDay: $advanceFromDay, advanceMilkPercent: $advanceMilkPercent)';
+    return 'SaccoSettingsModel(saccoId: $saccoId, currency: $currency, milkUnit: $milkUnit, morningCutoffTime: $morningCutoffTime, eveningCutoffTime: $eveningCutoffTime, reconciliationToleranceLitres: $reconciliationToleranceLitres, inactiveAfterDays: $inactiveAfterDays, advanceMaxPerPeriod: $advanceMaxPerPeriod, advanceFromDay: $advanceFromDay, advanceMilkPercent: $advanceMilkPercent, recordingSmsPhones: $recordingSmsPhones, recordingSmsHour: $recordingSmsHour)';
   }
 
   @override
@@ -653,7 +691,11 @@ class _$SaccoSettingsModelImpl implements _SaccoSettingsModel {
             (identical(other.advanceFromDay, advanceFromDay) ||
                 other.advanceFromDay == advanceFromDay) &&
             (identical(other.advanceMilkPercent, advanceMilkPercent) ||
-                other.advanceMilkPercent == advanceMilkPercent));
+                other.advanceMilkPercent == advanceMilkPercent) &&
+            (identical(other.recordingSmsPhones, recordingSmsPhones) ||
+                other.recordingSmsPhones == recordingSmsPhones) &&
+            (identical(other.recordingSmsHour, recordingSmsHour) ||
+                other.recordingSmsHour == recordingSmsHour));
   }
 
   @JsonKey(includeFromJson: false, includeToJson: false)
@@ -670,6 +712,8 @@ class _$SaccoSettingsModelImpl implements _SaccoSettingsModel {
     advanceMaxPerPeriod,
     advanceFromDay,
     advanceMilkPercent,
+    recordingSmsPhones,
+    recordingSmsHour,
   );
 
   /// Create a copy of SaccoSettingsModel
@@ -702,6 +746,8 @@ abstract class _SaccoSettingsModel implements SaccoSettingsModel {
     @JsonKey(name: 'advance_max_per_period') final double? advanceMaxPerPeriod,
     @JsonKey(name: 'advance_from_day') final int? advanceFromDay,
     @JsonKey(name: 'advance_milk_percent') final int? advanceMilkPercent,
+    @JsonKey(name: 'recording_sms_phones') final String? recordingSmsPhones,
+    @JsonKey(name: 'recording_sms_hour') final int recordingSmsHour,
   }) = _$SaccoSettingsModelImpl;
 
   factory _SaccoSettingsModel.fromJson(Map<String, dynamic> json) =
@@ -735,7 +781,13 @@ abstract class _SaccoSettingsModel implements SaccoSettingsModel {
   int? get advanceFromDay; // Advances may not pass this % of milk delivered, less what is owed; null = no check.
   @override
   @JsonKey(name: 'advance_milk_percent')
-  int? get advanceMilkPercent;
+  int? get advanceMilkPercent; // Numbers that get the daily "who has recorded" SMS; null = none.
+  @override
+  @JsonKey(name: 'recording_sms_phones')
+  String? get recordingSmsPhones; // The hour (0-23) it goes.
+  @override
+  @JsonKey(name: 'recording_sms_hour')
+  int get recordingSmsHour;
 
   /// Create a copy of SaccoSettingsModel
   /// with the given fields replaced by the non-null parameter values.

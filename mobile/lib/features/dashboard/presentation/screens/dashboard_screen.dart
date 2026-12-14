@@ -1,3 +1,4 @@
+import '../../../corrections/presentation/corrections_providers.dart';
 import 'package:flutter/material.dart';
 import '../../../../core/widgets/fitted_tab.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -60,6 +61,7 @@ class _DashboardScreenState extends ConsumerState<DashboardScreen>
         if (!isExecutive || collectorAsync.hasValue)
           collectorDashboardProvider(null),
         if (isExecutive) executiveDashboardProvider(7),
+        if (isExecutive) recordingTodayProvider,
       ],
       // Left open during collection, it keeps up with other phones.
       every: const Duration(minutes: 1),
@@ -192,6 +194,7 @@ class _DashboardScreenState extends ConsumerState<DashboardScreen>
                       data: data,
                       onRefresh: () => ref.refreshFromServer([
                         executiveDashboardProvider(7).future,
+                        recordingTodayProvider.future,
                       ]),
                     ),
                     loading: () => const DashboardSkeleton(),

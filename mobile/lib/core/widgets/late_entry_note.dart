@@ -2,12 +2,16 @@ import 'package:flutter/material.dart';
 
 import '../../app/theme/app_colors.dart';
 
-/// Shown on a milk record DairyGo support entered after its day (Sacco staff
-/// record only today). Nothing when [reason] is null.
+/// Shown on a milk record entered after its day or for another collector: by
+/// a Sacco administrator (from the paper book) or by DairyGo support.
+/// Nothing when [reason] is null.
 class LateEntryNote extends StatelessWidget {
   final String? reason;
 
-  const LateEntryNote({super.key, required this.reason});
+  /// Who entered it, when known ("DairyGo support" for the console).
+  final String? by;
+
+  const LateEntryNote({super.key, required this.reason, this.by});
 
   @override
   Widget build(BuildContext context) {
@@ -32,7 +36,9 @@ class LateEntryNote extends StatelessWidget {
           const SizedBox(width: 8),
           Expanded(
             child: Text(
-              'Entered late by DairyGo support: $why',
+              (by ?? '').trim().isEmpty
+                  ? 'Entered late: $why'
+                  : 'Entered late by ${by!.trim()}: $why',
               style: const TextStyle(fontSize: 12),
             ),
           ),

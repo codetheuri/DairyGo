@@ -34,6 +34,8 @@ class MilkSaleModel with _$MilkSaleModel {
     @JsonKey(name: 'collector_name') String? collectorName,
     // Set when DairyGo support entered the record after its day.
     @JsonKey(name: 'late_reason') String? lateReason,
+    // Who entered it late: a Sacco administrator, or "DairyGo support".
+    @JsonKey(name: 'entered_by_name') String? enteredByName,
   }) = _MilkSaleModel;
 
   bool get isVoided => voidedAt != null;
@@ -61,6 +63,8 @@ class RecordSaleRequestModel with _$RecordSaleRequestModel {
     // the server's account for the method.
     @JsonKey(name: 'cash_account_id', includeIfNull: false)
     String? cashAccountId,
+    @JsonKey(name: 'collector_id', includeIfNull: false) int? collectorId,
+    @JsonKey(name: 'late_reason', includeIfNull: false) String? lateReason,
   }) = _RecordSaleRequestModel;
 
   factory RecordSaleRequestModel.fromJson(Map<String, dynamic> json) =>
@@ -81,6 +85,8 @@ class MilkSpoilageModel with _$MilkSpoilageModel {
     @JsonKey(name: 'collector_name') String? collectorName,
     // Set when DairyGo support entered the record after its day.
     @JsonKey(name: 'late_reason') String? lateReason,
+    // Who entered it late: a Sacco administrator, or "DairyGo support".
+    @JsonKey(name: 'entered_by_name') String? enteredByName,
   }) = _MilkSpoilageModel;
 
   factory MilkSpoilageModel.fromJson(Map<String, dynamic> json) =>
@@ -94,6 +100,8 @@ class RecordSpoilageRequestModel with _$RecordSpoilageRequestModel {
     @JsonKey(name: 'quantity_litres') required double quantityLitres,
     required String reason,
     String? notes,
+    @JsonKey(name: 'collector_id', includeIfNull: false) int? collectorId,
+    @JsonKey(name: 'late_reason', includeIfNull: false) String? lateReason,
   }) = _RecordSpoilageRequestModel;
 
   factory RecordSpoilageRequestModel.fromJson(Map<String, dynamic> json) =>

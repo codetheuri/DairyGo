@@ -44,7 +44,9 @@ mixin _$MilkTransferModel {
   @JsonKey(name: 'created_at')
   String? get createdAt => throw _privateConstructorUsedError; // Set when DairyGo support entered the record after its day.
   @JsonKey(name: 'late_reason')
-  String? get lateReason => throw _privateConstructorUsedError;
+  String? get lateReason => throw _privateConstructorUsedError; // Who entered it late: a Sacco administrator, or "DairyGo support".
+  @JsonKey(name: 'entered_by_name')
+  String? get enteredByName => throw _privateConstructorUsedError;
 
   /// Serializes this MilkTransferModel to a JSON map.
   Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
@@ -77,6 +79,7 @@ abstract class $MilkTransferModelCopyWith<$Res> {
     @JsonKey(name: 'void_reason') String? voidReason,
     @JsonKey(name: 'created_at') String? createdAt,
     @JsonKey(name: 'late_reason') String? lateReason,
+    @JsonKey(name: 'entered_by_name') String? enteredByName,
   });
 }
 
@@ -108,6 +111,7 @@ class _$MilkTransferModelCopyWithImpl<$Res, $Val extends MilkTransferModel>
     Object? voidReason = freezed,
     Object? createdAt = freezed,
     Object? lateReason = freezed,
+    Object? enteredByName = freezed,
   }) {
     return _then(
       _value.copyWith(
@@ -163,6 +167,10 @@ class _$MilkTransferModelCopyWithImpl<$Res, $Val extends MilkTransferModel>
                 ? _value.lateReason
                 : lateReason // ignore: cast_nullable_to_non_nullable
                       as String?,
+            enteredByName: freezed == enteredByName
+                ? _value.enteredByName
+                : enteredByName // ignore: cast_nullable_to_non_nullable
+                      as String?,
           )
           as $Val,
     );
@@ -192,6 +200,7 @@ abstract class _$$MilkTransferModelImplCopyWith<$Res>
     @JsonKey(name: 'void_reason') String? voidReason,
     @JsonKey(name: 'created_at') String? createdAt,
     @JsonKey(name: 'late_reason') String? lateReason,
+    @JsonKey(name: 'entered_by_name') String? enteredByName,
   });
 }
 
@@ -222,6 +231,7 @@ class __$$MilkTransferModelImplCopyWithImpl<$Res>
     Object? voidReason = freezed,
     Object? createdAt = freezed,
     Object? lateReason = freezed,
+    Object? enteredByName = freezed,
   }) {
     return _then(
       _$MilkTransferModelImpl(
@@ -277,6 +287,10 @@ class __$$MilkTransferModelImplCopyWithImpl<$Res>
             ? _value.lateReason
             : lateReason // ignore: cast_nullable_to_non_nullable
                   as String?,
+        enteredByName: freezed == enteredByName
+            ? _value.enteredByName
+            : enteredByName // ignore: cast_nullable_to_non_nullable
+                  as String?,
       ),
     );
   }
@@ -299,6 +313,7 @@ class _$MilkTransferModelImpl extends _MilkTransferModel {
     @JsonKey(name: 'void_reason') this.voidReason,
     @JsonKey(name: 'created_at') this.createdAt,
     @JsonKey(name: 'late_reason') this.lateReason,
+    @JsonKey(name: 'entered_by_name') this.enteredByName,
   }) : super._();
 
   factory _$MilkTransferModelImpl.fromJson(Map<String, dynamic> json) =>
@@ -342,10 +357,14 @@ class _$MilkTransferModelImpl extends _MilkTransferModel {
   @override
   @JsonKey(name: 'late_reason')
   final String? lateReason;
+  // Who entered it late: a Sacco administrator, or "DairyGo support".
+  @override
+  @JsonKey(name: 'entered_by_name')
+  final String? enteredByName;
 
   @override
   String toString() {
-    return 'MilkTransferModel(id: $id, fromCollectorId: $fromCollectorId, toCollectorId: $toCollectorId, fromCollectorName: $fromCollectorName, toCollectorName: $toCollectorName, transferDate: $transferDate, quantityLitres: $quantityLitres, notes: $notes, recordedById: $recordedById, voidedAt: $voidedAt, voidReason: $voidReason, createdAt: $createdAt, lateReason: $lateReason)';
+    return 'MilkTransferModel(id: $id, fromCollectorId: $fromCollectorId, toCollectorId: $toCollectorId, fromCollectorName: $fromCollectorName, toCollectorName: $toCollectorName, transferDate: $transferDate, quantityLitres: $quantityLitres, notes: $notes, recordedById: $recordedById, voidedAt: $voidedAt, voidReason: $voidReason, createdAt: $createdAt, lateReason: $lateReason, enteredByName: $enteredByName)';
   }
 
   @override
@@ -376,7 +395,9 @@ class _$MilkTransferModelImpl extends _MilkTransferModel {
             (identical(other.createdAt, createdAt) ||
                 other.createdAt == createdAt) &&
             (identical(other.lateReason, lateReason) ||
-                other.lateReason == lateReason));
+                other.lateReason == lateReason) &&
+            (identical(other.enteredByName, enteredByName) ||
+                other.enteredByName == enteredByName));
   }
 
   @JsonKey(includeFromJson: false, includeToJson: false)
@@ -396,6 +417,7 @@ class _$MilkTransferModelImpl extends _MilkTransferModel {
     voidReason,
     createdAt,
     lateReason,
+    enteredByName,
   );
 
   /// Create a copy of MilkTransferModel
@@ -430,6 +452,7 @@ abstract class _MilkTransferModel extends MilkTransferModel {
     @JsonKey(name: 'void_reason') final String? voidReason,
     @JsonKey(name: 'created_at') final String? createdAt,
     @JsonKey(name: 'late_reason') final String? lateReason,
+    @JsonKey(name: 'entered_by_name') final String? enteredByName,
   }) = _$MilkTransferModelImpl;
   const _MilkTransferModel._() : super._();
 
@@ -472,7 +495,10 @@ abstract class _MilkTransferModel extends MilkTransferModel {
   String? get createdAt; // Set when DairyGo support entered the record after its day.
   @override
   @JsonKey(name: 'late_reason')
-  String? get lateReason;
+  String? get lateReason; // Who entered it late: a Sacco administrator, or "DairyGo support".
+  @override
+  @JsonKey(name: 'entered_by_name')
+  String? get enteredByName;
 
   /// Create a copy of MilkTransferModel
   /// with the given fields replaced by the non-null parameter values.

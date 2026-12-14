@@ -5,6 +5,8 @@ import '../../features/books/presentation/screens/account_ledger_screen.dart';
 import '../../features/books/presentation/screens/balance_sheet_screen.dart';
 import '../../features/books/presentation/screens/opening_balances_screen.dart';
 import '../../features/books/presentation/screens/periods_screen.dart';
+import '../../features/corrections/presentation/screens/late_entries_screen.dart';
+import '../../features/corrections/presentation/screens/move_records_screen.dart';
 import '../../features/finance/presentation/screens/reconcile_screen.dart';
 import '../../features/finance/presentation/screens/statement_screen.dart';
 import '../../features/finance/presentation/screens/supplier_screen.dart';
@@ -318,6 +320,14 @@ final appRouterProvider = Provider<GoRouter>((ref) {
       GoRoute(
         path: '/books/periods',
         builder: (context, state) => const PeriodsScreen(),
+      ),
+      GoRoute(
+        path: '/corrections/late',
+        builder: (context, state) => const LateEntriesScreen(),
+      ),
+      GoRoute(
+        path: '/corrections/move',
+        builder: (context, state) => const MoveRecordsScreen(),
       ),
       GoRoute(
         path: '/finance/accounts/:id',

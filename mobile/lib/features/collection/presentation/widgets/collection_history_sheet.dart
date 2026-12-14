@@ -74,7 +74,7 @@ class CollectionHistorySheet extends ConsumerWidget {
                   color: AppColors.textSecondary,
                 ),
               ),
-              LateEntryNote(reason: collection.lateReason),
+              LateEntryNote(reason: collection.lateReason, by: collection.enteredByName),
               const SizedBox(height: 16),
               const Text(
                 'History',

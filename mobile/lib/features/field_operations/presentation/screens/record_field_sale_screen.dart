@@ -12,6 +12,7 @@ import '../../../customers/presentation/widgets/customer_picker_sheet.dart';
 import '../../data/models/field_ops_models.dart';
 import '../controllers/field_ops_controller.dart';
 import '../../../../core/layout/breakpoints.dart';
+import '../../../corrections/presentation/widgets/earlier_day_section.dart';
 
 /// How the customer settled the sale at the time of sale.
 enum _Settlement { full, partial, credit }
@@ -61,8 +62,12 @@ class _RecordFieldSaleScreenState extends ConsumerState<RecordFieldSaleScreen> {
     _unitPriceController.dispose();
     _amountPaidController.dispose();
     _notesController.dispose();
+    _earlier.dispose();
     super.dispose();
   }
+
+  // An earlier day, for those who may enter one (admins).
+  final _earlier = EarlierDayController();
 
   void _recalculateTotal() {
     final litres = double.tryParse(_litresController.text.trim()) ?? 0.0;
@@ -108,9 +113,19 @@ class _RecordFieldSaleScreenState extends ConsumerState<RecordFieldSaleScreen> {
       return;
     }
     if (!formOk) return;
+    final problem = _earlier.problem();
+    if (problem != null) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text(problem)),
+      );
+      return;
+    }
 
     final request = RecordSaleRequestModel(
       customerId: _customer!.id,
+      saleDate: _earlier.date,
+      collectorId: _earlier.collectorToSend,
+      lateReason: _earlier.reasonToSend,
       quantityLitres: double.parse(_litresController.text.trim()),
       unitPrice: double.parse(_unitPriceController.text.trim()),
       amountPaid: _amountPaid,
@@ -185,6 +200,9 @@ class _RecordFieldSaleScreenState extends ConsumerState<RecordFieldSaleScreen> {
                       ),
                       const SizedBox(height: 16),
                     ],
+
+                    // An earlier day (admins): the day, the collector, why.
+                    EarlierDaySection(controller: _earlier),
 
                     // Customer
                     Text(

@@ -42,6 +42,7 @@ import (
 	"github.com/codetheuri/tusk/pkg/authz"
 	"github.com/codetheuri/tusk/pkg/logger"
 	"github.com/codetheuri/tusk/pkg/response"
+	"github.com/codetheuri/tusk/pkg/sms"
 )
 
 type App struct {
@@ -243,7 +244,7 @@ func New(cfg *config.Config, log logger.Logger) (*App, error) {
 	api.UseMiddleware(middleware.HumaAuthenticate(api, cfg.JWTSecret, db))
 
 	// Register Domain Module Routes
-	runner := newJobRunner(db, log, platformRepo, idempotencyStore, authRepo)
+	runner := newJobRunner(db, log, platformRepo, idempotencyStore, authRepo, sms.NewService(cfg, db, log))
 	registerModules(api, r, db, cfg, log, runner)
 	// The books follow every money record from its audit entry (see
 	// ledger.Install). Installed here, not in registerModules, so route

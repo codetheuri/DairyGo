@@ -8,12 +8,14 @@ import (
 	"gorm.io/gorm"
 
 	"github.com/codetheuri/tusk/internal/auth"
+	"github.com/codetheuri/tusk/internal/dashboard"
 	"github.com/codetheuri/tusk/internal/idempotency"
 	"github.com/codetheuri/tusk/internal/jobs"
 	"github.com/codetheuri/tusk/internal/ledger"
 	"github.com/codetheuri/tusk/internal/member"
 	"github.com/codetheuri/tusk/internal/superadmin"
 	"github.com/codetheuri/tusk/pkg/logger"
+	"github.com/codetheuri/tusk/pkg/sms"
 )
 
 const day = 24 * time.Hour
@@ -32,7 +34,7 @@ const (
 // starts and then every Every; the platform console shows them (Background
 // jobs) and can run one now. To add a job, add it here.
 func newJobRunner(db *gorm.DB, log logger.Logger, platform *superadmin.Repository,
-	keys *idempotency.Store, sessions *auth.Repository) *jobs.Runner {
+	keys *idempotency.Store, sessions *auth.Repository, texts *sms.Service) *jobs.Runner {
 	runner := jobs.NewRunner(db, log)
 	members := member.NewRepository(db)
 
@@ -85,6 +87,17 @@ func newJobRunner(db *gorm.DB, log logger.Logger, platform *superadmin.Repositor
 		Run: func(ctx context.Context) (string, error) {
 			saccos, made, err := ledger.SyncEverySacco(ctx, db)
 			return fmt.Sprintf("%d Saccos' books checked, %d journals posted", saccos, made), err
+		},
+	})
+
+	runner.Add(jobs.Job{
+		Name:        "recording-sms",
+		Title:       "Daily recording SMS",
+		Description: "Once a day, at each Sacco's hour (Settings), texts the numbers in Settings which collectors have recorded milk today.",
+		Every:       30 * time.Minute,
+		Run: func(ctx context.Context) (string, error) {
+			n, err := dashboard.SendRecordingSMS(ctx, db, texts, time.Now())
+			return fmt.Sprintf("sent to %d Saccos", n), err
 		},
 	})
 

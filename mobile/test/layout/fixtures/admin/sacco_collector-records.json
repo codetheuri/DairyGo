@@ -1,0 +1,53 @@
+{
+  "status": 200,
+  "body": {
+    "success": true,
+    "message": "Records",
+    "data": {
+      "records": [
+        {
+          "kind": "INTAKE",
+          "id": "05449cd2-43ea-42a7-afde-5f87fc438997",
+          "at": "2026-12-14T13:20:33.400311+03:00",
+          "shift": "MORNING",
+          "litres": 12,
+          "amount": 600,
+          "party": "001 Ruth Achieng",
+          "voided": false,
+          "late_reason": "From the paper book"
+        },
+        {
+          "kind": "SALE",
+          "id": "defa6a56-9e8b-4368-a0e5-7171ccad3995",
+          "at": "2026-12-14T13:20:35.091992+03:00",
+          "litres": 9,
+          "amount": 540,
+          "party": "Kiambu Cooler",
+          "voided": false,
+          "late_reason": "From the paper book"
+        },
+        {
+          "kind": "SPOILAGE",
+          "id": "9934eef4-e4ae-42a1-8fa0-49f8a5a99760",
+          "at": "2026-12-14T13:20:35.404896+03:00",
+          "litres": 2,
+          "amount": 0,
+          "party": "Spilt",
+          "voided": false,
+          "late_reason": "From the paper book"
+        },
+        {
+          "kind": "INTAKE",
+          "id": "04b99e93-b43e-46af-939c-84cdd6572d93",
+          "at": "2026-12-14T13:20:36.192264+03:00",
+          "shift": "MORNING",
+          "litres": 4,
+          "amount": 200,
+          "party": "003 Mary Wairimu",
+          "voided": false,
+          "late_reason": "From the paper book"
+        }
+      ]
+    }
+  }
+}

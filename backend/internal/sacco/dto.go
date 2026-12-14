@@ -86,6 +86,8 @@ type UpdateSettingsRequest struct {
 	AdvanceMaxPerPeriod           *float64 `json:"advance_max_per_period,omitempty" minimum:"0" doc:"Most a farmer may take in advances between pay runs, in KES (0 = no limit)"`
 	AdvanceFromDay                *int     `json:"advance_from_day,omitempty" minimum:"0" maximum:"31" doc:"Advances are given only from this day of the month to its end, e.g. 15 (0 = any day)"`
 	AdvanceMilkPercent            *int     `json:"advance_milk_percent,omitempty" minimum:"0" maximum:"100" doc:"An advance may not go past this percent of the milk delivered since the last pay run, less what the farmer owes (0 = no milk check)"`
+	RecordingSMSPhones            *string  `json:"recording_sms_phones,omitempty" doc:"Phone numbers (comma-separated, at most 5) that get the daily recording SMS; empty stops it"`
+	RecordingSMSHour              *int     `json:"recording_sms_hour,omitempty" minimum:"0" maximum:"23" doc:"The hour the daily recording SMS goes, 0-23 (default 11)"`
 }
 
 // UpdateSaccoSettingsInput is a platform operator changing a Sacco's settings.

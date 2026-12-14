@@ -28,6 +28,7 @@ _$MilkSaleModelImpl _$$MilkSaleModelImplFromJson(Map<String, dynamic> json) =>
       createdAt: json['created_at'] as String?,
       collectorName: json['collector_name'] as String?,
       lateReason: json['late_reason'] as String?,
+      enteredByName: json['entered_by_name'] as String?,
     );
 
 Map<String, dynamic> _$$MilkSaleModelImplToJson(_$MilkSaleModelImpl instance) =>
@@ -52,6 +53,7 @@ Map<String, dynamic> _$$MilkSaleModelImplToJson(_$MilkSaleModelImpl instance) =>
       'created_at': instance.createdAt,
       'collector_name': instance.collectorName,
       'late_reason': instance.lateReason,
+      'entered_by_name': instance.enteredByName,
     };
 
 _$RecordSaleRequestModelImpl _$$RecordSaleRequestModelImplFromJson(
@@ -65,6 +67,8 @@ _$RecordSaleRequestModelImpl _$$RecordSaleRequestModelImplFromJson(
   paymentMethod: json['payment_method'] as String? ?? 'CASH',
   notes: json['notes'] as String?,
   cashAccountId: json['cash_account_id'] as String?,
+  collectorId: (json['collector_id'] as num?)?.toInt(),
+  lateReason: json['late_reason'] as String?,
 );
 
 Map<String, dynamic> _$$RecordSaleRequestModelImplToJson(
@@ -78,6 +82,8 @@ Map<String, dynamic> _$$RecordSaleRequestModelImplToJson(
   'payment_method': instance.paymentMethod,
   'notes': instance.notes,
   if (instance.cashAccountId case final value?) 'cash_account_id': value,
+  if (instance.collectorId case final value?) 'collector_id': value,
+  if (instance.lateReason case final value?) 'late_reason': value,
 };
 
 _$MilkSpoilageModelImpl _$$MilkSpoilageModelImplFromJson(
@@ -93,6 +99,7 @@ _$MilkSpoilageModelImpl _$$MilkSpoilageModelImplFromJson(
   createdAt: json['created_at'] as String?,
   collectorName: json['collector_name'] as String?,
   lateReason: json['late_reason'] as String?,
+  enteredByName: json['entered_by_name'] as String?,
 );
 
 Map<String, dynamic> _$$MilkSpoilageModelImplToJson(
@@ -108,6 +115,7 @@ Map<String, dynamic> _$$MilkSpoilageModelImplToJson(
   'created_at': instance.createdAt,
   'collector_name': instance.collectorName,
   'late_reason': instance.lateReason,
+  'entered_by_name': instance.enteredByName,
 };
 
 _$RecordSpoilageRequestModelImpl _$$RecordSpoilageRequestModelImplFromJson(
@@ -117,6 +125,8 @@ _$RecordSpoilageRequestModelImpl _$$RecordSpoilageRequestModelImplFromJson(
   quantityLitres: (json['quantity_litres'] as num).toDouble(),
   reason: json['reason'] as String,
   notes: json['notes'] as String?,
+  collectorId: (json['collector_id'] as num?)?.toInt(),
+  lateReason: json['late_reason'] as String?,
 );
 
 Map<String, dynamic> _$$RecordSpoilageRequestModelImplToJson(
@@ -126,6 +136,8 @@ Map<String, dynamic> _$$RecordSpoilageRequestModelImplToJson(
   'quantity_litres': instance.quantityLitres,
   'reason': instance.reason,
   'notes': instance.notes,
+  if (instance.collectorId case final value?) 'collector_id': value,
+  if (instance.lateReason case final value?) 'late_reason': value,
 };
 
 _$ReconciliationModelImpl _$$ReconciliationModelImplFromJson(

@@ -84,10 +84,13 @@ func (r *Repository) nameTransfers(ctx context.Context, transfers []MilkTransfer
 		ids = append(ids, t.FromCollectorID, t.ToCollectorID)
 	}
 	names := r.staffNames(ctx, ids)
+	late := make([]*LateEntry, len(transfers))
 	for i := range transfers {
 		transfers[i].FromCollectorName = names[transfers[i].FromCollectorID]
 		transfers[i].ToCollectorName = names[transfers[i].ToCollectorID]
+		late[i] = &transfers[i].LateEntry
 	}
+	r.fillEnteredBy(ctx, late)
 }
 
 // CreateTransfer saves a transfer and its audit entry atomically.

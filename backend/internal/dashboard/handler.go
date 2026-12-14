@@ -6,6 +6,7 @@ import (
 	"github.com/danielgtaylor/huma/v2"
 
 	"github.com/codetheuri/tusk/pkg/logger"
+	"github.com/codetheuri/tusk/pkg/response"
 )
 
 type Handler struct {
@@ -43,4 +44,25 @@ func (h *Handler) GetCollectorDashboard(ctx context.Context, input *CollectorDas
 	resp.Body.Message = "Collector mobile shift metrics retrieved successfully"
 	resp.Body.Data = *data
 	return resp, nil
+}
+
+type RecordingInput struct {
+	Date string `query:"date" doc:"The day, YYYY-MM-DD (default today)"`
+}
+
+type RecordingOutput struct {
+	Body response.Data[RecordingDay]
+}
+
+// Recording lists each collector and what they saved for the day.
+func (h *Handler) Recording(ctx context.Context, in *RecordingInput) (*RecordingOutput, error) {
+	data, err := h.service.Recording(ctx, in.Date)
+	if err != nil {
+		return nil, huma.Error400BadRequest(err.Error(), err)
+	}
+	out := &RecordingOutput{}
+	out.Body.Success = true
+	out.Body.Message = "Who has recorded"
+	out.Body.Data = *data
+	return out, nil
 }

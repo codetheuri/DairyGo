@@ -44,6 +44,7 @@ _$MilkCollectionModelImpl _$$MilkCollectionModelImplFromJson(
   membershipNumber: json['membership_number'] as String?,
   collectorName: json['collector_name'] as String?,
   lateReason: json['late_reason'] as String?,
+  enteredByName: json['entered_by_name'] as String?,
 );
 
 Map<String, dynamic> _$$MilkCollectionModelImplToJson(
@@ -65,6 +66,7 @@ Map<String, dynamic> _$$MilkCollectionModelImplToJson(
   'membership_number': instance.membershipNumber,
   'collector_name': instance.collectorName,
   'late_reason': instance.lateReason,
+  'entered_by_name': instance.enteredByName,
 };
 
 _$RecordCollectionRequestModelImpl _$$RecordCollectionRequestModelImplFromJson(
@@ -76,6 +78,8 @@ _$RecordCollectionRequestModelImpl _$$RecordCollectionRequestModelImplFromJson(
   quantityLitres: (json['quantity_litres'] as num).toDouble(),
   pricePerLitre: (json['price_per_litre'] as num?)?.toDouble(),
   notes: json['notes'] as String?,
+  collectorId: (json['collector_id'] as num?)?.toInt(),
+  lateReason: json['late_reason'] as String?,
 );
 
 Map<String, dynamic> _$$RecordCollectionRequestModelImplToJson(
@@ -87,6 +91,8 @@ Map<String, dynamic> _$$RecordCollectionRequestModelImplToJson(
   'quantity_litres': instance.quantityLitres,
   'price_per_litre': instance.pricePerLitre,
   'notes': instance.notes,
+  if (instance.collectorId case final value?) 'collector_id': value,
+  if (instance.lateReason case final value?) 'late_reason': value,
 };
 
 _$UpdateCollectionRequestModelImpl _$$UpdateCollectionRequestModelImplFromJson(

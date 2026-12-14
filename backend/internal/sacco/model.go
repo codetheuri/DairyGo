@@ -61,8 +61,12 @@ type SaccoSettings struct {
 	// records up to it are locked. Only approving or cancelling a pay run
 	// changes it, so settings saves never write it ("->" is read-only).
 	PayrollClosedThrough *time.Time `json:"payroll_closed_through,omitempty" gorm:"->;type:date"`
-	CreatedAt            time.Time  `json:"created_at"`
-	UpdatedAt            time.Time  `json:"updated_at"`
+	// RecordingSMSPhones get a short SMS each day at RecordingSMSHour saying
+	// which collectors have recorded (dashboard/recording.go); nil sends none.
+	RecordingSMSPhones *string   `json:"recording_sms_phones"`
+	RecordingSMSHour   int       `json:"recording_sms_hour" gorm:"default:11"`
+	CreatedAt          time.Time `json:"created_at"`
+	UpdatedAt          time.Time `json:"updated_at"`
 }
 
 // TableName explicitly overrides table name.

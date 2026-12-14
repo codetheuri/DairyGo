@@ -13,6 +13,7 @@ import '../../data/models/milk_collection_model.dart';
 import '../controllers/collection_controller.dart';
 import '../../../../core/layout/breakpoints.dart';
 import '../../../members/data/prices/member_price_providers.dart';
+import '../../../corrections/presentation/widgets/earlier_day_section.dart';
 
 class RecordMilkIntakeScreen extends ConsumerStatefulWidget {
   final String? initialMemberId;
@@ -32,20 +33,46 @@ class _RecordMilkIntakeScreenState
   String _selectedShift = 'MORNING';
   final _litresController = TextEditingController();
   final _notesController = TextEditingController();
+  // An earlier day, for those who may enter one (admins).
+  final _earlier = EarlierDayController();
+  // Set after "Save and record next" so the next farmer is a fresh pick.
+  bool _initialUsed = false;
+
+  @override
+  void initState() {
+    super.initState();
+    // The price banner says "the price on that day" for an earlier day.
+    _earlier.addListener(_redraw);
+  }
+
+  void _redraw() {
+    if (mounted) setState(() {});
+  }
 
   @override
   void dispose() {
+    _earlier.removeListener(_redraw);
     _litresController.dispose();
     _notesController.dispose();
+    _earlier.dispose();
     super.dispose();
   }
 
-  Future<void> _submitForm() async {
+  /// Saves the intake. With [next], the screen stays open for the next
+  /// farmer, keeping the shift and the day; otherwise it closes.
+  Future<void> _submitForm({bool next = false}) async {
     if (!_formKey.currentState!.validate()) return;
     final member = _selectedMember ?? _initialMember();
     if (member == null) {
       ScaffoldMessenger.of(context).showSnackBar(
         const SnackBar(content: Text('Please select a farmer member')),
+      );
+      return;
+    }
+    final problem = _earlier.problem();
+    if (problem != null) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text(problem)),
       );
       return;
     }
@@ -55,11 +82,14 @@ class _RecordMilkIntakeScreenState
 
     final request = RecordCollectionRequestModel(
       memberId: member.id,
+      collectionDate: _earlier.date,
       shift: _selectedShift,
       quantityLitres: litres,
       notes: _notesController.text.trim().isNotEmpty
           ? _notesController.text.trim()
           : null,
+      collectorId: _earlier.collectorToSend,
+      lateReason: _earlier.reasonToSend,
     );
 
     final success = await ref
@@ -70,17 +100,29 @@ class _RecordMilkIntakeScreenState
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
           content: Text(
-            'Successfully recorded ${litres.toStringAsFixed(1)} Litres milk intake!',
+            next
+                ? 'Saved ${litres.toStringAsFixed(1)} L for ${member.fullName}. Next farmer.'
+                : 'Successfully recorded ${litres.toStringAsFixed(1)} Litres milk intake!',
           ),
           backgroundColor: AppColors.success,
         ),
       );
-      context.pop();
+      if (!next) {
+        context.pop();
+        return;
+      }
+      setState(() {
+        _selectedMember = null;
+        _initialUsed = true;
+        _litresController.clear();
+        _notesController.clear();
+      });
     }
   }
 
   /// The farmer passed in from their profile ("Record milk"), once loaded.
   MemberModel? _initialMember() {
+    if (_initialUsed) return null;
     final id = widget.initialMemberId;
     if (id == null || id.isEmpty) return null;
     return ref.watch(memberDetailsProvider(id)).valueOrNull;
@@ -118,9 +160,14 @@ class _RecordMilkIntakeScreenState
     final rateLabel = own != null && own.own
         ? "${selectedMember!.firstName}'s own price"
         : 'Active Sacco Buying Rate';
-    final rateText = own != null && own.own
+    var rateText = own != null && own.own
         ? 'KES ${own.price.toStringAsFixed(2)} / Litre'
         : priceText;
+    var label = rateLabel;
+    if (_earlier.isEarlier) {
+      label = 'Buying rate';
+      rateText = 'The price on that day';
+    }
 
     return Scaffold(
       appBar: AppBar(
@@ -172,6 +219,9 @@ class _RecordMilkIntakeScreenState
                       const SizedBox(height: 16),
                     ],
 
+                    // An earlier day (admins): the day, the collector, why.
+                    EarlierDaySection(controller: _earlier),
+
                     // Buying Price Banner Card
                     Container(
                       width: double.infinity,
@@ -203,7 +253,7 @@ class _RecordMilkIntakeScreenState
                               crossAxisAlignment: CrossAxisAlignment.start,
                               children: [
                                 Text(
-                                  rateLabel,
+                                  label,
                                   style: const TextStyle(
                                     fontSize: 12,
                                     color: AppColors.textSecondary,
@@ -378,6 +428,22 @@ class _RecordMilkIntakeScreenState
                       label: 'Record Milk Intake',
                       icon: Icons.check_circle_rounded,
                       onPressed: isLoading ? null : _submitForm,
+                    ),
+                    const SizedBox(height: 10),
+                    // Many farmers in a row (a morning, or a day from the
+                    // paper book): stay here for the next one.
+                    SizedBox(
+                      width: double.infinity,
+                      child: OutlinedButton.icon(
+                        onPressed: isLoading
+                            ? null
+                            : () => _submitForm(next: true),
+                        icon: const Icon(Icons.playlist_add_rounded),
+                        label: const Text('Save and record next'),
+                        style: OutlinedButton.styleFrom(
+                          padding: const EdgeInsets.symmetric(vertical: 14),
+                        ),
+                      ),
                     ),
                   ],
                 ),

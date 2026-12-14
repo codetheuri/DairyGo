@@ -260,6 +260,11 @@ func (r *Repository) ListCollections(ctx context.Context, q query.Query) ([]Milk
 		}
 		namesMap := r.populateCollectorNames(ctx, ids)
 		members := r.memberLabels(ctx, memberIDs)
+		late := make([]*LateEntry, len(collections))
+		for i := range collections {
+			late[i] = &collections[i].LateEntry
+		}
+		r.fillEnteredBy(ctx, late)
 		for i := range collections {
 			collections[i].CollectorName = namesMap[collections[i].CollectorID]
 			m := members[collections[i].MemberID]
@@ -394,10 +399,13 @@ func (r *Repository) ListSales(ctx context.Context, q query.Query) ([]MilkSale, 
 			customerIDs = append(customerIDs, s.CustomerID)
 		}
 		typesMap := r.customerTypes(ctx, customerIDs)
+		late := make([]*LateEntry, len(sales))
 		for i := range sales {
 			sales[i].CollectorName = namesMap[sales[i].CollectorID]
 			sales[i].CustomerType = typesMap[sales[i].CustomerID]
+			late[i] = &sales[i].LateEntry
 		}
+		r.fillEnteredBy(ctx, late)
 	}
 
 	return sales, meta, nil
@@ -461,9 +469,12 @@ func (r *Repository) ListSpoilage(ctx context.Context, q query.Query) ([]MilkSpo
 			ids = append(ids, sp.CollectorID)
 		}
 		namesMap := r.populateCollectorNames(ctx, ids)
+		late := make([]*LateEntry, len(spoilages))
 		for i := range spoilages {
 			spoilages[i].CollectorName = namesMap[spoilages[i].CollectorID]
+			late[i] = &spoilages[i].LateEntry
 		}
+		r.fillEnteredBy(ctx, late)
 	}
 
 	return spoilages, meta, nil

@@ -42,6 +42,10 @@ class SaccoSettingsModel with _$SaccoSettingsModel {
     @JsonKey(name: 'advance_from_day') int? advanceFromDay,
     // Advances may not pass this % of milk delivered, less what is owed; null = no check.
     @JsonKey(name: 'advance_milk_percent') int? advanceMilkPercent,
+    // Numbers that get the daily "who has recorded" SMS; null = none.
+    @JsonKey(name: 'recording_sms_phones') String? recordingSmsPhones,
+    // The hour (0-23) it goes.
+    @JsonKey(name: 'recording_sms_hour') @Default(11) int recordingSmsHour,
   }) = _SaccoSettingsModel;
 
   factory SaccoSettingsModel.fromJson(Map<String, dynamic> json) =>

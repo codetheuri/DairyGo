@@ -1,0 +1,63 @@
+{
+  "status": 200,
+  "body": {
+    "success": true,
+    "message": "Who has recorded",
+    "data": {
+      "date": "2026-12-14",
+      "collectors": [
+        {
+          "id": 2,
+          "name": "Admin Transfer Test Sacco",
+          "intakes": 1,
+          "litres": 5,
+          "farmers": 1,
+          "sales": 0,
+          "sold_litres": 0,
+          "last_saved_at": "2026-12-14T13:20:34.794033+03:00",
+          "last_day": "2026-12-14",
+          "recorded": true
+        },
+        {
+          "id": 3,
+          "name": "Alice Wanjiru",
+          "intakes": 0,
+          "litres": 0,
+          "farmers": 0,
+          "sales": 0,
+          "sold_litres": 0,
+          "last_day": "2026-12-13",
+          "recorded": false
+        },
+        {
+          "id": 4,
+          "name": "Bob Kamau",
+          "intakes": 1,
+          "litres": 9,
+          "farmers": 1,
+          "sales": 0,
+          "sold_litres": 0,
+          "last_saved_at": "2026-12-14T13:20:34.568811+03:00",
+          "last_day": "2026-12-14",
+          "recorded": true
+        },
+        {
+          "id": 5,
+          "name": "Dan Otieno",
+          "intakes": 1,
+          "litres": 7,
+          "farmers": 1,
+          "sales": 0,
+          "sold_litres": 0,
+          "last_saved_at": "2026-12-14T13:20:37.207612+03:00",
+          "last_day": "2026-12-14",
+          "recorded": true
+        }
+      ],
+      "recorded": 3,
+      "litres": 21,
+      "farmers": 2,
+      "recent_farmers": 2
+    }
+  }
+}

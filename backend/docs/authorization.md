@@ -161,6 +161,12 @@ collections, sales, spoilage, transfers and reconciliation, or only their own
 (`middleware.SeesAllRecords`). Administrators and board members hold it by
 default.
 
+`milk.records.late` lets a user enter a missed intake, sale, spoilage or
+transfer up to 31 days back for any collector, with a reason, and
+`milk.records.move` lets them move records to the collector who made them
+(31 days). Administrators hold both by default (migration `00034`); see
+[collections-and-pricing.md](collections-and-pricing.md).
+
 ### Adding a permission in code
 
 1. Add the constant and description in the module's `permissions.go`.

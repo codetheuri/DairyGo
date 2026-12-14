@@ -1,0 +1,33 @@
+{
+  "status": 200,
+  "body": {
+    "success": true,
+    "message": "Collectors",
+    "data": {
+      "collectors": [
+        {
+          "id": 2,
+          "name": "Admin Transfer Test Sacco",
+          "username": "admin1"
+        },
+        {
+          "id": 3,
+          "name": "Alice Wanjiru",
+          "username": "alice"
+        },
+        {
+          "id": 4,
+          "name": "Bob Kamau",
+          "username": "bob"
+        },
+        {
+          "id": 5,
+          "name": "Dan Otieno",
+          "username": "dan"
+        }
+      ],
+      "earliest_day": "2026-11-13",
+      "days_back": 31
+    }
+  }
+}

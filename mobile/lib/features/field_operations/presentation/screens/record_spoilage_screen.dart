@@ -9,6 +9,7 @@ import '../../../../core/widgets/primary_button.dart';
 import '../../data/models/field_ops_models.dart';
 import '../controllers/field_ops_controller.dart';
 import '../../../../core/layout/breakpoints.dart';
+import '../../../corrections/presentation/widgets/earlier_day_section.dart';
 
 class RecordSpoilageScreen extends ConsumerStatefulWidget {
   const RecordSpoilageScreen({super.key});
@@ -34,15 +35,26 @@ class _RecordSpoilageScreenState extends ConsumerState<RecordSpoilageScreen> {
     'Other / Unspecified Loss',
   ];
 
+  // An earlier day, for those who may enter one (admins).
+  final _earlier = EarlierDayController();
+
   @override
   void dispose() {
     _litresController.dispose();
     _notesController.dispose();
+    _earlier.dispose();
     super.dispose();
   }
 
   Future<void> _submitForm() async {
     if (!_formKey.currentState!.validate()) return;
+    final problem = _earlier.problem();
+    if (problem != null) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text(problem)),
+      );
+      return;
+    }
 
     final litres = double.parse(_litresController.text.trim());
 
@@ -51,12 +63,14 @@ class _RecordSpoilageScreenState extends ConsumerState<RecordSpoilageScreen> {
         "${now.year}-${now.month.toString().padLeft(2, '0')}-${now.day.toString().padLeft(2, '0')}";
 
     final request = RecordSpoilageRequestModel(
-      spoilageDate: todayStr,
+      spoilageDate: _earlier.date ?? todayStr,
       quantityLitres: litres,
       reason: _selectedReason,
       notes: _notesController.text.trim().isNotEmpty
           ? _notesController.text.trim()
           : null,
+      collectorId: _earlier.collectorToSend,
+      lateReason: _earlier.reasonToSend,
     );
 
     final success = await ref
@@ -120,6 +134,9 @@ class _RecordSpoilageScreenState extends ConsumerState<RecordSpoilageScreen> {
                       ),
                       const SizedBox(height: 16),
                     ],
+
+                    // An earlier day (admins): the day, the collector, why.
+                    EarlierDaySection(controller: _earlier),
 
                     AppTextField(
                       label: 'Spoiled / Lost Quantity (Litres) *',

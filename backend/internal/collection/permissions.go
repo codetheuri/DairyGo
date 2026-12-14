@@ -25,6 +25,12 @@ const (
 	// (customer_price.go); granted to administrators in migration 00028.
 	PermCustomerPricesManage = "customers.prices.manage"
 	PermMilkRecordsReadAll   = middleware.PermReadAllRecords
+	// Correcting earlier days from the app (late.go, reassign.go): entering
+	// a missed record up to LateDaysBack days back for a collector, and
+	// moving records saved on the wrong collector. Granted to administrators
+	// in migration 00034.
+	PermMilkRecordsLate = "milk.records.late"
+	PermMilkRecordsMove = "milk.records.move"
 )
 
 // Permissions exported by the collection module.
@@ -92,6 +98,14 @@ var Permissions = []authz.Permission{
 	{
 		Name:        PermMilkTransfersManage,
 		Description: "Allows recording transfers for any collector and correcting or cancelling any transfer",
+	},
+	{
+		Name:        PermMilkRecordsLate,
+		Description: "Allows entering a missed intake, sale, spoilage or transfer for an earlier day (up to 31 days back) for any collector, with a reason",
+	},
+	{
+		Name:        PermMilkRecordsMove,
+		Description: "Allows moving records saved on the wrong collector's account to the collector who made them (up to 31 days back), with a reason",
 	},
 }
 

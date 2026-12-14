@@ -6,6 +6,7 @@ import '../../../../core/widgets/stat_card.dart';
 import '../../data/models/executive_dashboard_model.dart';
 import 'trend_chart_widget.dart';
 import '../../../../core/widgets/balance_badge.dart';
+import '../../../corrections/presentation/widgets/recording_today_card.dart';
 
 class ExecutiveDashboardView extends StatelessWidget {
   final ExecutiveDashboardModel data;
@@ -29,6 +30,9 @@ class ExecutiveDashboardView extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
+            // Who has recorded today: the first thing to check.
+            const RecordingTodayCard(),
+
             // Executive Hero Banner
             Container(
               width: double.infinity,

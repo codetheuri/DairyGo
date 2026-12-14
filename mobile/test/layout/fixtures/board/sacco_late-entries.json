@@ -1,0 +1,90 @@
+{
+  "status": 200,
+  "body": {
+    "success": true,
+    "message": "Entered late",
+    "data": {
+      "records": [
+        {
+          "kind": "INTAKE",
+          "id": "04b99e93-b43e-46af-939c-84cdd6572d93",
+          "day": "2026-12-13T00:00:00Z",
+          "litres": 4,
+          "collector_id": 3,
+          "collector_name": "Alice Wanjiru",
+          "party": "003 Mary Wairimu",
+          "late_reason": "From the paper book",
+          "entered_by_id": 2,
+          "entered_by": "Admin Transfer Test Sacco",
+          "entered_at": "2026-12-14T13:20:36.192264+03:00"
+        },
+        {
+          "kind": "TRANSFER",
+          "id": "17f9b1ca-88c5-4f17-930b-0d5329f3b3e6",
+          "day": "2026-12-13T00:00:00Z",
+          "litres": 1,
+          "collector_id": 3,
+          "collector_name": "Alice Wanjiru",
+          "party": "To Bob Kamau",
+          "late_reason": "From the paper book",
+          "entered_by_id": 2,
+          "entered_by": "Admin Transfer Test Sacco",
+          "entered_at": "2026-12-14T13:20:35.441548+03:00"
+        },
+        {
+          "kind": "SPOILAGE",
+          "id": "9934eef4-e4ae-42a1-8fa0-49f8a5a99760",
+          "day": "2026-12-13T00:00:00Z",
+          "litres": 2,
+          "collector_id": 3,
+          "collector_name": "Alice Wanjiru",
+          "party": "Spilt",
+          "late_reason": "From the paper book",
+          "entered_by_id": 2,
+          "entered_by": "Admin Transfer Test Sacco",
+          "entered_at": "2026-12-14T13:20:35.404896+03:00"
+        },
+        {
+          "kind": "SALE",
+          "id": "defa6a56-9e8b-4368-a0e5-7171ccad3995",
+          "day": "2026-12-13T00:00:00Z",
+          "litres": 9,
+          "amount": 540,
+          "collector_id": 3,
+          "collector_name": "Alice Wanjiru",
+          "party": "Kiambu Cooler",
+          "late_reason": "From the paper book",
+          "entered_by_id": 2,
+          "entered_by": "Admin Transfer Test Sacco",
+          "entered_at": "2026-12-14T13:20:35.091992+03:00"
+        },
+        {
+          "kind": "INTAKE",
+          "id": "76653be7-4d23-4d01-b0be-e41d8099236a",
+          "day": "2026-12-14T00:00:00Z",
+          "litres": 9,
+          "collector_id": 4,
+          "collector_name": "Bob Kamau",
+          "party": "002 Peter Kariuki",
+          "late_reason": "Bob's phone is broken",
+          "entered_by_id": 2,
+          "entered_by": "Admin Transfer Test Sacco",
+          "entered_at": "2026-12-14T13:20:34.568811+03:00"
+        },
+        {
+          "kind": "INTAKE",
+          "id": "05449cd2-43ea-42a7-afde-5f87fc438997",
+          "day": "2026-12-13T00:00:00Z",
+          "litres": 12,
+          "collector_id": 3,
+          "collector_name": "Alice Wanjiru",
+          "party": "001 Ruth Achieng",
+          "late_reason": "From the paper book",
+          "entered_by_id": 2,
+          "entered_by": "Admin Transfer Test Sacco",
+          "entered_at": "2026-12-14T13:20:33.400311+03:00"
+        }
+      ]
+    }
+  }
+}

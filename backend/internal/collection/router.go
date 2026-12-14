@@ -295,4 +295,29 @@ func RegisterRoutes(api huma.API, db *gorm.DB, cfg *config.Config, log logger.Lo
 		Description: "Balances a collector's day: collected + received from other collectors - sold - transferred out - spoiled = unaccounted. Includes the day's transfers.",
 		Tags:        []string{"Collector Reconciliation"},
 	}, PermMilkReconciliationRead), handler.GetReconciliation)
+
+	// -------------------------------------------------------------
+	// CORRECTING EARLIER DAYS (late.go, reassign.go)
+	// -------------------------------------------------------------
+
+	huma.Register(api, guard.Protected(huma.Operation{
+		OperationID: "list-collectors", Method: http.MethodGet, Path: "/api/v1/sacco/collectors",
+		Summary: "Collectors", Tags: []string{"Earlier days"},
+		Description: "Active staff who record milk, by name, and the first day a Sacco administrator may enter or move. A missed record is entered with the ordinary intake, sale, spoilage or transfer endpoint, naming collector_id, the day and late_reason.",
+	}, PermMilkRecordsLate), handler.Collectors)
+	huma.Register(api, guard.Protected(huma.Operation{
+		OperationID: "collector-day-records", Method: http.MethodGet, Path: "/api/v1/sacco/collector-records",
+		Summary: "What an account saved on a day", Tags: []string{"Earlier days"},
+		Description: "Intakes, sales and spoilage for the day and customer payments dated that day, saved on this collector's account, to choose what to move.",
+	}, PermMilkRecordsMove), handler.CollectorDay)
+	huma.Register(api, guard.Protected(huma.Operation{
+		OperationID: "move-collector-records", Method: http.MethodPost, Path: "/api/v1/sacco/collector-records/move",
+		Summary: "Move records to the collector who made them", Tags: []string{"Earlier days"},
+		Description: "Only who made them changes. All or nothing; each record gets a history line with the reason. Records more than 31 days old are DairyGo support's.",
+	}, PermMilkRecordsMove), handler.MoveRecords)
+	huma.Register(api, guard.Protected(huma.Operation{
+		OperationID: "list-late-records", Method: http.MethodGet, Path: "/api/v1/sacco/late-entries",
+		Summary: "Records entered late", Tags: []string{"Earlier days"},
+		Description: "Records entered after their day or for another collector, by whom and why, newest first (at most 500).",
+	}, PermMilkRecordsReadAll), handler.LateRecords)
 }

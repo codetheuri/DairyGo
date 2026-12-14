@@ -132,7 +132,7 @@ func (s *Service) RecordCollection(ctx context.Context, req *RecordCollectionReq
 	if err != nil {
 		return nil, fmt.Errorf("invalid collection_date format, expected YYYY-MM-DD")
 	}
-	late, err := lateEntry(ctx, collectionDate, req.LateReason, "milk intake")
+	late, err := s.lateEntry(ctx, collectionDate, collectorID, req.LateReason, "milk intake")
 	if err != nil {
 		return nil, err
 	}
@@ -436,7 +436,7 @@ func (s *Service) RecordSale(ctx context.Context, req *RecordSaleRequest) (*Milk
 			return nil, fmt.Errorf("invalid sale_date format, expected YYYY-MM-DD")
 		}
 	}
-	late, err := lateEntry(ctx, saleDate, req.LateReason, "a sale")
+	late, err := s.lateEntry(ctx, saleDate, collectorID, req.LateReason, "a sale")
 	if err != nil {
 		return nil, err
 	}
@@ -671,7 +671,7 @@ func (s *Service) RecordSpoilage(ctx context.Context, req *RecordSpoilageRequest
 	if err != nil {
 		return nil, fmt.Errorf("invalid spoilage_date format, expected YYYY-MM-DD")
 	}
-	late, err := lateEntry(ctx, spoilageDate, req.LateReason, "spoilage")
+	late, err := s.lateEntry(ctx, spoilageDate, collectorID, req.LateReason, "spoilage")
 	if err != nil {
 		return nil, err
 	}

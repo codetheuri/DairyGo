@@ -5,6 +5,7 @@ import '../../../../core/pagination/page_result.dart';
 import '../../../../core/network/dio_client.dart';
 import '../../../collection/data/models/milk_collection_model.dart';
 import '../../../collection/presentation/controllers/collection_controller.dart';
+import '../../../corrections/presentation/corrections_providers.dart';
 import '../../../dashboard/presentation/controllers/dashboard_controller.dart';
 import '../../../field_operations/data/models/field_ops_models.dart';
 import '../../../field_operations/presentation/controllers/field_ops_controller.dart';
@@ -28,6 +29,7 @@ void invalidateAllAppMetrics(Ref ref) {
   ref.invalidate(farmerPayoutReportProvider);
   ref.invalidate(saccoLedgerReportProvider);
   ref.invalidate(collectorAuditReportProvider);
+  ref.invalidate(recordingTodayProvider);
 }
 
 final reportRemoteDataSourceProvider = Provider<ReportRemoteDataSource>((ref) {

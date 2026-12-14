@@ -14,6 +14,7 @@ abstract class SettingsRemoteDataSource {
   Future<SaccoSettingsModel> getSettings();
   Future<SaccoSettingsModel> updateTolerance(double litres);
   Future<SaccoSettingsModel> updateInactiveAfterDays(int days);
+  Future<SaccoSettingsModel> updateRecordingSms(String phones, int hour);
   Future<SaccoSettingsModel> updateAdvanceRules({
     required double limit,
     required int fromDay,
@@ -126,6 +127,13 @@ class SettingsRemoteDataSourceImpl implements SettingsRemoteDataSource {
   @override
   Future<SaccoSettingsModel> updateInactiveAfterDays(int days) =>
       _updateSettings({'inactive_after_days': days});
+
+  @override
+  Future<SaccoSettingsModel> updateRecordingSms(String phones, int hour) =>
+      _updateSettings({
+        'recording_sms_phones': phones,
+        'recording_sms_hour': hour,
+      });
 
   @override
   Future<SaccoSettingsModel> updateAdvanceRules({

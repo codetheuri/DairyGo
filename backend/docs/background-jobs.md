@@ -12,6 +12,7 @@ in `internal/jobs`, and the list of jobs is in `internal/app/jobs.go`.
 | `clean-old-logs` | day | Deletes failed-request logs older than 30 days and job runs older than 90 days |
 | `clean-retries-and-sessions` | day | Deletes saved request replies older than 2 days and sessions that ended over 7 days ago |
 | `check-books` | day | Compares every record with each Sacco's books and posts any journal that is missing ([books.md](books.md)) |
+| `recording-sms` | 30 min | Sends each Sacco's daily "who has recorded today" SMS to the numbers in its settings, once a day after its hour ([reconciliation-and-dashboards.md](reconciliation-and-dashboards.md#who-has-recorded-today)) |
 
 ## Seeing them
 

@@ -115,7 +115,7 @@ class SaleDetailSheet extends ConsumerWidget {
                   },
                 ),
               ],
-              LateEntryNote(reason: sale.lateReason),
+              LateEntryNote(reason: sale.lateReason, by: sale.enteredByName),
               const SizedBox(height: 16),
               const Text(
                 'History',

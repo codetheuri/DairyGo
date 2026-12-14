@@ -40,6 +40,8 @@ class MilkCollectionModel with _$MilkCollectionModel {
     @JsonKey(name: 'collector_name') String? collectorName,
     // Set when DairyGo support entered the record after its day.
     @JsonKey(name: 'late_reason') String? lateReason,
+    // Who entered it late: a Sacco administrator, or "DairyGo support".
+    @JsonKey(name: 'entered_by_name') String? enteredByName,
   }) = _MilkCollectionModel;
 
   factory MilkCollectionModel.fromJson(Map<String, dynamic> json) =>
@@ -55,6 +57,10 @@ class RecordCollectionRequestModel with _$RecordCollectionRequestModel {
     @JsonKey(name: 'quantity_litres') required double quantityLitres,
     @JsonKey(name: 'price_per_litre') double? pricePerLitre,
     String? notes,
+    // An earlier day or another collector (admins with milk.records.late):
+    // whose milk it is, and why it is entered now.
+    @JsonKey(name: 'collector_id', includeIfNull: false) int? collectorId,
+    @JsonKey(name: 'late_reason', includeIfNull: false) String? lateReason,
   }) = _RecordCollectionRequestModel;
 
   factory RecordCollectionRequestModel.fromJson(Map<String, dynamic> json) =>

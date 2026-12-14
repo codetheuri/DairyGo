@@ -316,7 +316,9 @@ mixin _$MilkCollectionModel {
   @JsonKey(name: 'collector_name')
   String? get collectorName => throw _privateConstructorUsedError; // Set when DairyGo support entered the record after its day.
   @JsonKey(name: 'late_reason')
-  String? get lateReason => throw _privateConstructorUsedError;
+  String? get lateReason => throw _privateConstructorUsedError; // Who entered it late: a Sacco administrator, or "DairyGo support".
+  @JsonKey(name: 'entered_by_name')
+  String? get enteredByName => throw _privateConstructorUsedError;
 
   /// Serializes this MilkCollectionModel to a JSON map.
   Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
@@ -352,6 +354,7 @@ abstract class $MilkCollectionModelCopyWith<$Res> {
     @JsonKey(name: 'membership_number') String? membershipNumber,
     @JsonKey(name: 'collector_name') String? collectorName,
     @JsonKey(name: 'late_reason') String? lateReason,
+    @JsonKey(name: 'entered_by_name') String? enteredByName,
   });
 }
 
@@ -386,6 +389,7 @@ class _$MilkCollectionModelCopyWithImpl<$Res, $Val extends MilkCollectionModel>
     Object? membershipNumber = freezed,
     Object? collectorName = freezed,
     Object? lateReason = freezed,
+    Object? enteredByName = freezed,
   }) {
     return _then(
       _value.copyWith(
@@ -453,6 +457,10 @@ class _$MilkCollectionModelCopyWithImpl<$Res, $Val extends MilkCollectionModel>
                 ? _value.lateReason
                 : lateReason // ignore: cast_nullable_to_non_nullable
                       as String?,
+            enteredByName: freezed == enteredByName
+                ? _value.enteredByName
+                : enteredByName // ignore: cast_nullable_to_non_nullable
+                      as String?,
           )
           as $Val,
     );
@@ -485,6 +493,7 @@ abstract class _$$MilkCollectionModelImplCopyWith<$Res>
     @JsonKey(name: 'membership_number') String? membershipNumber,
     @JsonKey(name: 'collector_name') String? collectorName,
     @JsonKey(name: 'late_reason') String? lateReason,
+    @JsonKey(name: 'entered_by_name') String? enteredByName,
   });
 }
 
@@ -518,6 +527,7 @@ class __$$MilkCollectionModelImplCopyWithImpl<$Res>
     Object? membershipNumber = freezed,
     Object? collectorName = freezed,
     Object? lateReason = freezed,
+    Object? enteredByName = freezed,
   }) {
     return _then(
       _$MilkCollectionModelImpl(
@@ -585,6 +595,10 @@ class __$$MilkCollectionModelImplCopyWithImpl<$Res>
             ? _value.lateReason
             : lateReason // ignore: cast_nullable_to_non_nullable
                   as String?,
+        enteredByName: freezed == enteredByName
+            ? _value.enteredByName
+            : enteredByName // ignore: cast_nullable_to_non_nullable
+                  as String?,
       ),
     );
   }
@@ -610,6 +624,7 @@ class _$MilkCollectionModelImpl extends _MilkCollectionModel {
     @JsonKey(name: 'membership_number') this.membershipNumber,
     @JsonKey(name: 'collector_name') this.collectorName,
     @JsonKey(name: 'late_reason') this.lateReason,
+    @JsonKey(name: 'entered_by_name') this.enteredByName,
   }) : super._();
 
   factory _$MilkCollectionModelImpl.fromJson(Map<String, dynamic> json) =>
@@ -663,10 +678,14 @@ class _$MilkCollectionModelImpl extends _MilkCollectionModel {
   @override
   @JsonKey(name: 'late_reason')
   final String? lateReason;
+  // Who entered it late: a Sacco administrator, or "DairyGo support".
+  @override
+  @JsonKey(name: 'entered_by_name')
+  final String? enteredByName;
 
   @override
   String toString() {
-    return 'MilkCollectionModel(id: $id, saccoId: $saccoId, memberId: $memberId, collectorId: $collectorId, collectionDate: $collectionDate, shift: $shift, quantityLitres: $quantityLitres, pricePerLitre: $pricePerLitre, totalAmount: $totalAmount, status: $status, notes: $notes, createdAt: $createdAt, memberName: $memberName, membershipNumber: $membershipNumber, collectorName: $collectorName, lateReason: $lateReason)';
+    return 'MilkCollectionModel(id: $id, saccoId: $saccoId, memberId: $memberId, collectorId: $collectorId, collectionDate: $collectionDate, shift: $shift, quantityLitres: $quantityLitres, pricePerLitre: $pricePerLitre, totalAmount: $totalAmount, status: $status, notes: $notes, createdAt: $createdAt, memberName: $memberName, membershipNumber: $membershipNumber, collectorName: $collectorName, lateReason: $lateReason, enteredByName: $enteredByName)';
   }
 
   @override
@@ -700,7 +719,9 @@ class _$MilkCollectionModelImpl extends _MilkCollectionModel {
             (identical(other.collectorName, collectorName) ||
                 other.collectorName == collectorName) &&
             (identical(other.lateReason, lateReason) ||
-                other.lateReason == lateReason));
+                other.lateReason == lateReason) &&
+            (identical(other.enteredByName, enteredByName) ||
+                other.enteredByName == enteredByName));
   }
 
   @JsonKey(includeFromJson: false, includeToJson: false)
@@ -723,6 +744,7 @@ class _$MilkCollectionModelImpl extends _MilkCollectionModel {
     membershipNumber,
     collectorName,
     lateReason,
+    enteredByName,
   );
 
   /// Create a copy of MilkCollectionModel
@@ -760,6 +782,7 @@ abstract class _MilkCollectionModel extends MilkCollectionModel {
     @JsonKey(name: 'membership_number') final String? membershipNumber,
     @JsonKey(name: 'collector_name') final String? collectorName,
     @JsonKey(name: 'late_reason') final String? lateReason,
+    @JsonKey(name: 'entered_by_name') final String? enteredByName,
   }) = _$MilkCollectionModelImpl;
   const _MilkCollectionModel._() : super._();
 
@@ -809,7 +832,10 @@ abstract class _MilkCollectionModel extends MilkCollectionModel {
   String? get collectorName; // Set when DairyGo support entered the record after its day.
   @override
   @JsonKey(name: 'late_reason')
-  String? get lateReason;
+  String? get lateReason; // Who entered it late: a Sacco administrator, or "DairyGo support".
+  @override
+  @JsonKey(name: 'entered_by_name')
+  String? get enteredByName;
 
   /// Create a copy of MilkCollectionModel
   /// with the given fields replaced by the non-null parameter values.
@@ -836,7 +862,13 @@ mixin _$RecordCollectionRequestModel {
   double get quantityLitres => throw _privateConstructorUsedError;
   @JsonKey(name: 'price_per_litre')
   double? get pricePerLitre => throw _privateConstructorUsedError;
-  String? get notes => throw _privateConstructorUsedError;
+  String? get notes =>
+      throw _privateConstructorUsedError; // An earlier day or another collector (admins with milk.records.late):
+  // whose milk it is, and why it is entered now.
+  @JsonKey(name: 'collector_id', includeIfNull: false)
+  int? get collectorId => throw _privateConstructorUsedError;
+  @JsonKey(name: 'late_reason', includeIfNull: false)
+  String? get lateReason => throw _privateConstructorUsedError;
 
   /// Serializes this RecordCollectionRequestModel to a JSON map.
   Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
@@ -866,6 +898,8 @@ abstract class $RecordCollectionRequestModelCopyWith<$Res> {
     @JsonKey(name: 'quantity_litres') double quantityLitres,
     @JsonKey(name: 'price_per_litre') double? pricePerLitre,
     String? notes,
+    @JsonKey(name: 'collector_id', includeIfNull: false) int? collectorId,
+    @JsonKey(name: 'late_reason', includeIfNull: false) String? lateReason,
   });
 }
 
@@ -893,6 +927,8 @@ class _$RecordCollectionRequestModelCopyWithImpl<
     Object? quantityLitres = null,
     Object? pricePerLitre = freezed,
     Object? notes = freezed,
+    Object? collectorId = freezed,
+    Object? lateReason = freezed,
   }) {
     return _then(
       _value.copyWith(
@@ -920,6 +956,14 @@ class _$RecordCollectionRequestModelCopyWithImpl<
                 ? _value.notes
                 : notes // ignore: cast_nullable_to_non_nullable
                       as String?,
+            collectorId: freezed == collectorId
+                ? _value.collectorId
+                : collectorId // ignore: cast_nullable_to_non_nullable
+                      as int?,
+            lateReason: freezed == lateReason
+                ? _value.lateReason
+                : lateReason // ignore: cast_nullable_to_non_nullable
+                      as String?,
           )
           as $Val,
     );
@@ -942,6 +986,8 @@ abstract class _$$RecordCollectionRequestModelImplCopyWith<$Res>
     @JsonKey(name: 'quantity_litres') double quantityLitres,
     @JsonKey(name: 'price_per_litre') double? pricePerLitre,
     String? notes,
+    @JsonKey(name: 'collector_id', includeIfNull: false) int? collectorId,
+    @JsonKey(name: 'late_reason', includeIfNull: false) String? lateReason,
   });
 }
 
@@ -969,6 +1015,8 @@ class __$$RecordCollectionRequestModelImplCopyWithImpl<$Res>
     Object? quantityLitres = null,
     Object? pricePerLitre = freezed,
     Object? notes = freezed,
+    Object? collectorId = freezed,
+    Object? lateReason = freezed,
   }) {
     return _then(
       _$RecordCollectionRequestModelImpl(
@@ -996,6 +1044,14 @@ class __$$RecordCollectionRequestModelImplCopyWithImpl<$Res>
             ? _value.notes
             : notes // ignore: cast_nullable_to_non_nullable
                   as String?,
+        collectorId: freezed == collectorId
+            ? _value.collectorId
+            : collectorId // ignore: cast_nullable_to_non_nullable
+                  as int?,
+        lateReason: freezed == lateReason
+            ? _value.lateReason
+            : lateReason // ignore: cast_nullable_to_non_nullable
+                  as String?,
       ),
     );
   }
@@ -1012,6 +1068,8 @@ class _$RecordCollectionRequestModelImpl
     @JsonKey(name: 'quantity_litres') required this.quantityLitres,
     @JsonKey(name: 'price_per_litre') this.pricePerLitre,
     this.notes,
+    @JsonKey(name: 'collector_id', includeIfNull: false) this.collectorId,
+    @JsonKey(name: 'late_reason', includeIfNull: false) this.lateReason,
   });
 
   factory _$RecordCollectionRequestModelImpl.fromJson(
@@ -1035,10 +1093,18 @@ class _$RecordCollectionRequestModelImpl
   final double? pricePerLitre;
   @override
   final String? notes;
+  // An earlier day or another collector (admins with milk.records.late):
+  // whose milk it is, and why it is entered now.
+  @override
+  @JsonKey(name: 'collector_id', includeIfNull: false)
+  final int? collectorId;
+  @override
+  @JsonKey(name: 'late_reason', includeIfNull: false)
+  final String? lateReason;
 
   @override
   String toString() {
-    return 'RecordCollectionRequestModel(memberId: $memberId, collectionDate: $collectionDate, shift: $shift, quantityLitres: $quantityLitres, pricePerLitre: $pricePerLitre, notes: $notes)';
+    return 'RecordCollectionRequestModel(memberId: $memberId, collectionDate: $collectionDate, shift: $shift, quantityLitres: $quantityLitres, pricePerLitre: $pricePerLitre, notes: $notes, collectorId: $collectorId, lateReason: $lateReason)';
   }
 
   @override
@@ -1055,7 +1121,11 @@ class _$RecordCollectionRequestModelImpl
                 other.quantityLitres == quantityLitres) &&
             (identical(other.pricePerLitre, pricePerLitre) ||
                 other.pricePerLitre == pricePerLitre) &&
-            (identical(other.notes, notes) || other.notes == notes));
+            (identical(other.notes, notes) || other.notes == notes) &&
+            (identical(other.collectorId, collectorId) ||
+                other.collectorId == collectorId) &&
+            (identical(other.lateReason, lateReason) ||
+                other.lateReason == lateReason));
   }
 
   @JsonKey(includeFromJson: false, includeToJson: false)
@@ -1068,6 +1138,8 @@ class _$RecordCollectionRequestModelImpl
     quantityLitres,
     pricePerLitre,
     notes,
+    collectorId,
+    lateReason,
   );
 
   /// Create a copy of RecordCollectionRequestModel
@@ -1098,6 +1170,9 @@ abstract class _RecordCollectionRequestModel
     @JsonKey(name: 'quantity_litres') required final double quantityLitres,
     @JsonKey(name: 'price_per_litre') final double? pricePerLitre,
     final String? notes,
+    @JsonKey(name: 'collector_id', includeIfNull: false) final int? collectorId,
+    @JsonKey(name: 'late_reason', includeIfNull: false)
+    final String? lateReason,
   }) = _$RecordCollectionRequestModelImpl;
 
   factory _RecordCollectionRequestModel.fromJson(Map<String, dynamic> json) =
@@ -1118,7 +1193,14 @@ abstract class _RecordCollectionRequestModel
   @JsonKey(name: 'price_per_litre')
   double? get pricePerLitre;
   @override
-  String? get notes;
+  String? get notes; // An earlier day or another collector (admins with milk.records.late):
+  // whose milk it is, and why it is entered now.
+  @override
+  @JsonKey(name: 'collector_id', includeIfNull: false)
+  int? get collectorId;
+  @override
+  @JsonKey(name: 'late_reason', includeIfNull: false)
+  String? get lateReason;
 
   /// Create a copy of RecordCollectionRequestModel
   /// with the given fields replaced by the non-null parameter values.
